@@ -25,7 +25,7 @@ npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [https://crowd-manager.vercel.app](https://crowd-manager.vercel.app).
 
 ## Environment configuration
 
