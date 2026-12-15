@@ -130,7 +130,7 @@ export default function DashboardLayout({ children }) {
                 setRecentAlerts((alerts) => [
                     { ...event, id: `${receivedAt}-${event.action}`, receivedAt },
                     ...alerts,
-                ].slice(0, 5));
+                ]);
             }
         });
 
