@@ -39,7 +39,7 @@ Configure these values in your local environment when needed. Do not commit cred
 
 If neither API origin is configured, the proxy has a development upstream default in `src/app/api/[...path]/route.js`. Set an explicit origin for other environments. The server proxy forwards authorization and request bodies to the upstream API; it caches successful site-list responses for five minutes and analytics responses for two minutes.
 
-The login flow stores the bearer token in browser `localStorage` and includes it on API requests. Logging out clears the stored token. Token expiry and refresh behavior are determined by the authentication service; this frontend does not implement a refresh-token flow.
+The login flow stores the bearer token in browser `localStorage` and includes it on API requests. Logging out clears the stored token. When a protected API request returns HTTP 401 or 403, the app clears the token and shows a session-expired dialog with an action to return to login. This frontend does not implement a refresh-token flow.
 
 ## Application routes
 

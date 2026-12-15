@@ -1,4 +1,5 @@
 const TOKEN_KEY = "crowd-dashboard-token";
+export const SESSION_EXPIRED_EVENT = "crowd-dashboard:session-expired";
 export const API_ORIGIN = (process.env.NEXT_PUBLIC_API_ORIGIN || "").replace(/\/+$/, "");
 
 export const getToken = () => typeof window === "undefined" ? null : localStorage.getItem(TOKEN_KEY);
@@ -29,6 +30,10 @@ export async function apiFetch(path, { method = "GET", body, signal } = {}) {
         body: body ? JSON.stringify(body) : undefined,
         signal,
     });
+    if ((response.status === 401 || response.status === 403) && typeof window !== "undefined") {
+        clearToken();
+        window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
+    }
     if (!response.ok) throw new Error(`API request failed with status ${response.status}`);
     return response;
 }

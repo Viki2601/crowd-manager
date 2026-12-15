@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { getToken, clearToken, apiFetch, API_ORIGIN } from "@/lib/api";
+import { getToken, clearToken, apiFetch, API_ORIGIN, SESSION_EXPIRED_EVENT } from "@/lib/api";
 import { io } from "socket.io-client";
 import Image from "next/image";
 import Notifications from "@/ui/icons/Notifications";
@@ -36,6 +36,7 @@ export default function DashboardLayout({ children }) {
     const router = useRouter();
     const pathname = usePathname();
     const [ready, setReady] = useState(false);
+    const [sessionExpired, setSessionExpired] = useState(false);
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
     const [sites, setSites] = useState([]);
@@ -48,6 +49,14 @@ export default function DashboardLayout({ children }) {
     const [alertsOpen, setAlertsOpen] = useState(false);
     const [socketStatus, setSocketStatus] = useState("connecting");
     const [socketError, setSocketError] = useState("");
+
+    useEffect(() => {
+        function handleSessionExpired() {
+            setSessionExpired(true);
+        }
+        window.addEventListener(SESSION_EXPIRED_EVENT, handleSessionExpired);
+        return () => window.removeEventListener(SESSION_EXPIRED_EVENT, handleSessionExpired);
+    }, []);
 
     useEffect(() => {
         const mediaQuery = window.matchMedia("(max-width: 767px)");
@@ -240,6 +249,17 @@ export default function DashboardLayout({ children }) {
                             </div>
                         </aside>
                     </div>
+                    {sessionExpired && (
+                        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-gray-950/50 p-4">
+                            <div role="alertdialog" aria-modal="true" aria-labelledby="session-expired-title" aria-describedby="session-expired-description" className="w-full max-w-sm rounded-xl bg-white p-6 shadow-2xl">
+                                <h2 id="session-expired-title" className="text-lg font-semibold text-gray-900">Session expired</h2>
+                                <p id="session-expired-description" className="mt-2 text-sm text-gray-600">Your session has expired. Please log in again to continue.</p>
+                                <button type="button" onClick={() => { clearToken(); router.replace("/login"); }} className="mt-5 w-full rounded-md bg-brand px-4 py-2 text-sm font-medium text-white hover:opacity-90">
+                                    Go to login
+                                </button>
+                            </div>
+                        </div>
+                    )}
                     <main className="min-w-0 p-3 sm:p-6">
                         {!ready ? (
                             <div aria-busy="true" className="flex h-[calc(100vh-110px)] items-center justify-center bg-surface px-4" >
