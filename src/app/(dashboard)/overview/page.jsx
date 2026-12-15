@@ -187,13 +187,13 @@ export default function Overview() {
     const femalePercentage = totalGenderCount ? 100 - malePercentage : 0;
 
     return (
-        <div className="h-[calc(100dvh-110px)] space-y-5 overflow-y-auto rounded-xl scrollbar-hide">
+        <div className="h-[calc(100dvh-115px)] space-y-5 overflow-y-auto rounded-xl scrollbar-hide">
             <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                     <h1 className="text-xl font-semibold text-gray-900">Overview</h1>
                     <p className="mt-1 text-sm text-gray-500">Site performance and crowd activity</p>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="w-full sm:w-auto flex items-center justify-end gap-3">
                     <span className={`rounded-full px-3 py-1 text-xs ${socketStatus === "connected" ? "bg-emerald-50 text-emerald-700" : "bg-gray-100 text-gray-600"}`}>
                         {socketStatus === "connected" ? "Live updates connected" : socketStatus === "error" ? "Live updates unavailable" : "Connecting to live updates..."}
                     </span>
