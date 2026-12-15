@@ -153,15 +153,15 @@ export default function DashboardLayout({ children }) {
                         className="fixed inset-0 z-30 bg-black/40"
                     />
                 )}
-                <aside style={{ backgroundImage: "url(/Sidebar.png)", backgroundSize: "cover", backgroundPosition: "top" }} className={`fixed inset-y-0 left-0 ${isMobile && !sidebarCollapsed ? "z-40" : "z-10"} flex h-screen shrink-0 flex-col p-2 text-white transition-[width] duration-200 sm:p-4 ${sidebarWidthClass}`}>
-                    <div className={`mb-8 flex items-center gap-2 ${sidebarCollapsed ? "justify-center" : "justify-between"}`}>
+                <aside style={{ backgroundImage: "url(/Sidebar.png)", backgroundSize: "cover", backgroundPosition: "top" }} className={`fixed inset-y-0 left-0 ${isMobile && !sidebarCollapsed ? "z-40" : "z-10"} flex h-dvh shrink-0 flex-col overflow-y-auto overscroll-contain p-2 pb-[max(env(safe-area-inset-bottom),0.5rem)] text-white transition-[width] duration-200 sm:p-4 sm:pb-4 ${sidebarWidthClass}`}>
+                    <div className={`mb-8 flex shrink-0 items-center gap-2 ${sidebarCollapsed ? "justify-center" : "justify-between"}`}>
                         {!sidebarCollapsed && <Image src="/Kloudspot_Logo.svg" alt="Kloudspot" width={127} height={40} className="h-7 w-auto shrink-0" />}
                         <button type="button" aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"} aria-expanded={!sidebarCollapsed} title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"} onClick={() => setSidebarCollapsed((collapsed) => !collapsed)} className="rounded p-1 cursor-pointer hover:bg-white/10">
                             <Menu size={22} />
                         </button>
                     </div>
 
-                    <nav className="space-y-1 flex-1">
+                    <nav className="min-h-0 flex-1 space-y-1">
                         {NAV.map((n) => (
                             <Link key={n.href} href={n.href} aria-label={n.label} title={sidebarCollapsed ? n.label : undefined} onClick={() => { if (isMobile) setSidebarCollapsed(true); }} className={`flex items-center rounded p-3 text-sm ${sidebarCollapsed ? "justify-center" : "gap-2"} ${pathname === n.href ? "bg-white/15" : "hover:bg-white/10"}`}>
                                 {n?.icon}
@@ -169,7 +169,7 @@ export default function DashboardLayout({ children }) {
                             </Link>
                         ))}
                     </nav>
-                    <button type="button" aria-label="Logout" title={sidebarCollapsed ? "Logout" : undefined} onClick={() => { clearToken(); router.replace("/login"); }} className={`flex cursor-pointer items-center rounded px-3 py-2 text-left text-sm hover:bg-white/10 ${sidebarCollapsed ? "justify-center" : "gap-2"}`}>
+                    <button type="button" aria-label="Logout" title={sidebarCollapsed ? "Logout" : undefined} onClick={() => { clearToken(); router.replace("/login"); }} className={`flex shrink-0 cursor-pointer items-center rounded px-3 py-2 text-left text-sm hover:bg-white/10 ${sidebarCollapsed ? "justify-center" : "gap-2"}`}>
                         <Power />
                         {!sidebarCollapsed && <span>Logout</span>}
                     </button>
