@@ -105,7 +105,7 @@ export default function Entries() {
                 </div>
             </div>
 
-            <div className="h-[calc(100dvh-250px)] min-h-[320px] touch-pan-x overflow-auto rounded-md border border-gray-200 bg-white scrollbar-hide sm:h-[calc(100vh-210px)]">
+            <div className="h-[calc(100dvh-250px)] min-h-[320px] overflow-auto rounded-md border border-gray-200 bg-white scrollbar-hide sm:h-[calc(100vh-210px)]">
                 <table className="min-w-[680px] table-auto text-left text-xs text-gray-600 sm:min-w-[760px] lg:min-w-full">
                     <thead className="text-gray-700">
                         <tr>
